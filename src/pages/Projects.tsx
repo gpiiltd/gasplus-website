@@ -1,6 +1,7 @@
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Button } from "../components/Button";
+import ImageWithLoader from "../components/ImageWithLoader";
 import { Heading } from "../components/Typography";
 import { containerClass } from "../utils/constants";
 import { FadeIn, StaggerChildren } from "../components/animations/Animations";
@@ -119,11 +120,11 @@ export function ProjectsSection() {
           {PROJECTS.map((project) => (
             <article key={project.slug} className="min-w-0">
               <Link to={`/projects/${project.slug}`} className="block overflow-hidden rounded-md">
-                <img
+              <img
                   src={project.cardImage}
                   alt=""
                   loading="lazy"
-                  className="aspect-[410/250] w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                className="aspect-[410/250] w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
               </Link>
               <h3 className="mt-3 text-base font-bold leading-snug text-gray-950">
@@ -158,7 +159,7 @@ function FlareGasContent({ project }: { project: (typeof PROJECTS)[number] }) {
         </section>
       </FadeIn>
       <FadeIn direction="up" threshold={0.15} delay={80}>
-        <img src={flareWork} alt="Worker in protective clothing operating gas infrastructure" loading="lazy" className="w-full max-w-4xl rounded-sm object-cover" />
+        <ImageWithLoader src={flareWork} alt="Worker in protective clothing operating gas infrastructure" loading="lazy" wrapperClassName="aspect-[960/388] w-full max-w-4xl rounded-sm" className="h-full w-full object-cover" />
       </FadeIn>
       <FadeIn direction="up" threshold={0.15}>
         <section>
@@ -174,7 +175,7 @@ function FlareGasContent({ project }: { project: (typeof PROJECTS)[number] }) {
         </section>
       </FadeIn>
       <FadeIn direction="up" threshold={0.15} delay={80}>
-        <img src={flareFacility} alt="Refinery piping and processing equipment" loading="lazy" className="w-full max-w-4xl rounded-sm object-cover" />
+        <ImageWithLoader src={flareFacility} alt="Refinery piping and processing equipment" loading="lazy" wrapperClassName="aspect-[960/388] w-full max-w-4xl rounded-sm" className="h-full w-full object-cover" />
       </FadeIn>
       <FadeIn direction="up" threshold={0.15}>
         <section>
@@ -188,7 +189,7 @@ function FlareGasContent({ project }: { project: (typeof PROJECTS)[number] }) {
         </section>
       </FadeIn>
       <FadeIn direction="up" threshold={0.15} delay={140}>
-        <img src={flareAerial} alt="Second view of the refinery and gas infrastructure" loading="lazy" className="w-full max-w-4xl rounded-sm object-cover" />
+        <ImageWithLoader src={flareAerial} alt="Second view of the refinery and gas infrastructure" loading="lazy" wrapperClassName="aspect-[960/388] w-full max-w-4xl rounded-sm" className="h-full w-full object-cover" />
       </FadeIn>
     </div>
   );
@@ -211,10 +212,12 @@ export default function Projects() {
         </nav>
         </div>
       </div>
-      <img
+      <ImageWithLoader
         src={project.heroImage}
         alt=""
-        className="block h-[190px] w-full object-cover sm:h-[280px] lg:h-[340px]"
+        loading="eager"
+        wrapperClassName="h-[190px] w-full sm:h-[280px] lg:h-[340px]"
+        className="h-full w-full object-cover"
       />
       <main className="site-container py-6 font-euclid font-light sm:py-8">
         <div className="lg:mx-[3.8%]">

@@ -6,6 +6,7 @@ import maintenanceImg from "../assets/images/gasplus-image-10.jpg";
 import { useInView } from "../components/animations/useInView";
 import { Heading, Paragraph } from "../components/Typography";
 import { containerClass } from "../utils/constants";
+import ImageWithLoader from "../components/ImageWithLoader";
 
 interface Service {
   id: string;
@@ -89,9 +90,10 @@ function ServiceRow({ service, index }: { service: Service; index: number }) {
             : "translate-y-8 scale-95 opacity-0"
         }`}
       >
-        <img
+        <ImageWithLoader
           src={service.image}
           alt={service.title}
+          wrapperClassName="h-full w-full"
           className="h-full w-full object-cover"
         />
       </div>
@@ -111,7 +113,7 @@ export default function Services() {
         src={bgImage}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
 
       {/* Angled white transition from the section above */}

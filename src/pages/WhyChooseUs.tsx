@@ -7,6 +7,7 @@ import WCU3 from "../assets/images/gasplus-image-8.jpg";
 import WCU4 from "../assets/images/gasplus-image-3.jpg";
 
 import { Heading, Paragraph } from "../components/Typography";
+import ImageWithLoader from "../components/ImageWithLoader";
 
 interface Feature {
   title: string;
@@ -43,7 +44,7 @@ const FEATURES: Feature[] = [
 
 const IMAGE_PARALLAX = 0;
 function FeatureCard({ feature }: { feature: Feature }) {
-  const [cardRef, inView] = useInView<HTMLDivElement>({ threshold: 0.3 });
+  const [cardRef, inView] = useInView<HTMLDivElement>({ threshold: 0.1 });
   const imageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -107,8 +108,8 @@ function FeatureCard({ feature }: { feature: Feature }) {
     >
       <div className="relative min-h-[420px] sm:min-h-[400px] lg:min-h-[420px] ">
         <div
-          className={`absolute inset-x-0 bottom-0 z-10 flex w-full items-center bg-white p-4 shadow-lg transition-all duration-700 ease-out sm:p-6 lg:h-[35%] ${
-            inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          className={`absolute inset-x-0 bottom-0 z-10 flex w-full items-center bg-white p-4 shadow-lg transition-all duration-600 ease-out sm:p-6 lg:h-[35%] ${
+            inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
           <div>
@@ -124,17 +125,17 @@ function FeatureCard({ feature }: { feature: Feature }) {
           </div>
         </div>
         <div
-          className={`absolute inset-0 h-full w-full overflow-hidden transition-all duration-700 ease-out ${
-            inView ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-95 opacity-0"
+          className={`absolute inset-0 h-full w-full overflow-hidden transition-all duration-600 ease-out ${
+            inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
-          <img
-            ref={imageRef}
+          <ImageWithLoader
+            imageRef={imageRef}
             src={feature.image}
             alt={feature.title}
             loading="lazy"
-            decoding="async"
-            className="absolute inset-0 block sm:[400px] w-full object-cover object-center will-change-transform motion-reduce:!transform-none"
+            wrapperClassName="absolute inset-0"
+            className="absolute inset-0 block h-full w-full object-cover object-center will-change-transform motion-reduce:!transform-none"
           />
         </div>
       </div>
