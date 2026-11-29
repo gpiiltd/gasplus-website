@@ -3,6 +3,7 @@ const routeNames = {
   about: "aboutus",
   ourTeam: "our-team",
   contact: "contact",
+  projects: "projects",
   solutions: "solutions",
   blogs: "blogs",
   events: "events",

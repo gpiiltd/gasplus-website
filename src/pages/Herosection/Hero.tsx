@@ -4,6 +4,8 @@ import LNG_SHIP_IMG from "../../assets/images/gasplus-image-4.jpg";
 import PIPELINE_IMG from "../../assets/images/gasplus-lng.jpeg";
 import LNG_TANKS_IMG from "../../assets/images/lng-landing (1).jpeg";
 import STORAGE_IMG from "../../assets/images/lng-3.jpeg";
+import NLNG_LOGO from "../../assets/images/nlng-logo.png";
+import GACN_LOGO from "../../assets/images/gacn-logo.png";
 import { Button } from "../../components/Button";
 import { Heading, Paragraph } from "../../components/Typography";
 import TrustSection from "./TrustSection";
@@ -176,6 +178,36 @@ export default function Hero() {
         </div> */}
       </section>
       <TrustSection />
+      <section aria-labelledby="partners-heading" className="relative overflow-hidden bg-white px-4 pb-12 pt-10 sm:pb-16">
+        <div id="partners-heading" className="relative mx-auto max-w-5xl">
+          <FadeIn direction="up" threshold={0.25}>
+            <Heading
+              level={2}
+              className="text-center !text-2xl font-bold text-gray-900 sm:!text-3xl"
+            >
+              Our partners
+            </Heading>
+          </FadeIn>
+          <FadeIn direction="up" delay={100} threshold={0.2}>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+            <div
+              className="flex h-14 min-w-24 items-center justify-center gap-2 rounded-sm bg-[#f0eaf0] px-4"
+            >
+              <img src={NLNG_LOGO} alt="NLNG" className="h-12 w-14 object-contain" />
+            </div>
+            <div
+              className="flex h-14 min-w-44 items-center justify-center gap-2 rounded-sm bg-[#f0eaf0] px-4"
+            >
+              <img
+                src={GACN_LOGO}
+                alt="GACN, Gas Aggregation Company Nigeria"
+                className="h-12 w-36 object-contain"
+              />
+            </div>
+          </div>
+          </FadeIn>
+        </div>
+      </section>
     </>
   );
 }

@@ -43,7 +43,7 @@ export default function Navbar() {
         {/* , hash: link.hash *this was deleted @ all link. */}
         <ul className="hidden items-center text-sm font-medium md:flex">
           {NAV_LINKS.map((link) => (
-            <li key={link.label} className="flex items-center border-r-1 border-gray-400">
+            <li key={link.label} className="flex items-center border-r-1 border-gray-400 last:border-r-0">
               <Link
                 to={{ pathname: toPath(link.href)}}
                 className={`px-5 transition-colors duration-200 ${

@@ -7,6 +7,7 @@ import About from "../pages/About";
 import Contact from "../pages/Contact";
 import PrivacyPolicyPage from "../pages/policies/PrivacyPolicyPage";
 import TermsOfUsePage from "../pages/policies/TermsOfUsePage";
+import Projects from "../pages/Projects";
 
 const routes: RouteObject[] = [
   {
@@ -24,6 +25,10 @@ const routes: RouteObject[] = [
       {
         path: routeNames.contact,
         element: <Contact />,
+      },
+      {
+        path: `${routeNames.projects}/:slug`,
+        element: <Projects />,
       },
        {
         path: routeNames.privacy_policy,

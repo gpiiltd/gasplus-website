@@ -42,7 +42,7 @@ export default function TrustSection() {
   }, []);
 
   return (
-    <section ref={ref} className="w-full bg-gray-950 py-16 lg:px-10">
+    <section ref={ref} className="relative w-full bg-gray-950 py-16 lg:px-10">
       <div className={`${containerClass} max-sm:!pr-2`}>
         <p
           className="text-xs font-semibold uppercase tracking-widest text-[#E5E5E5]"
@@ -79,6 +79,10 @@ export default function TrustSection() {
           </Heading>
         </div>
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-7 w-[67.5%] bg-white [clip-path:polygon(0_0,91%_0,100%_100%,0_100%)]"
+      />
     </section>
   );
 }

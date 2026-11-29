@@ -182,8 +182,12 @@ export default function WhyChooseUs() {
   }, []);
 
   return (
-    <section className="relative border-t-2 border-[#45712B]/30 bg-[#dfffe1]">
-      <div ref={stickyHeaderRef} className="bg-[#E6FDDD]">
+    <section className="relative isolate bg-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[#E6FDDD] [clip-path:polygon(0_0,32.7%_0,37%_16px,100%_16px,100%_100%,44%_100%,33%_calc(100%_-_44px),0_calc(100%_-_44px))]"
+      />
+      <div ref={stickyHeaderRef} className="relative z-10">
         <div className={containerClass}>
           <div
             ref={headerRef}
@@ -207,7 +211,9 @@ export default function WhyChooseUs() {
        
         </div>
       </div>
-      <FeatureRows />
+      <div className="relative z-10 pb-8 sm:pb-10">
+        <FeatureRows />
+      </div>
     </section>
   );
 }

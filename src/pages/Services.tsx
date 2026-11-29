@@ -105,7 +105,7 @@ export default function Services() {
   });
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative -mt-px overflow-hidden border-0 outline-none">
       {/* Background image — supplied as-is, no extra design layered on top */}
       <img
         src={bgImage}
@@ -114,9 +114,10 @@ export default function Services() {
         className="absolute inset-0 h-full w-full object-cover"
       />
 
-      {/* Diagonal transition shape, top-left, matching the section above */}
+      {/* Angled white transition from the section above */}
       <div
-        className="pointer-events-none absolute left-0 top-0 h-16 w-full bg-[#dfffe1] sm:h-20"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 h-16 w-full bg-white sm:h-20"
         style={{ clipPath: "polygon(0 0, 60% 0, 40% 100%, 0 100%)" }}
       />
 
