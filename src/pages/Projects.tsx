@@ -89,7 +89,7 @@ function OtherProjects({ currentSlug }: { currentSlug: string }) {
                   {project.title}
                 </Link>
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-gray-700 sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-gray-700  sm:text-sm">
                 {project.summary}
               </p>
               <Link
