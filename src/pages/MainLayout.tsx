@@ -15,7 +15,12 @@ const MainLayout = () => {
     const isAbout = pathname === `/${routeNames.about.replace(/^\//, "")}`;
     const target = hash && !isAbout ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
     if (target) {
-      target.scrollIntoView({ behavior: "instant", block: "start" });
+      if (hash === "#projects-section-heading") {
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+      } else {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+      }
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }

@@ -110,12 +110,14 @@ function OtherProjects({ currentSlug }: { currentSlug: string }) {
 export function ProjectsSection() {
   return (
     <section aria-labelledby="projects-section-heading" className="bg-white py-10 sm:py-14">
-      <div id="projects-section-heading" className={containerClass}>
-        <FadeIn direction="up" threshold={0.3} className="lg:ml-[3.8%]">
-          <Heading level={2} className="!text-2xl font-bold text-gray-950 sm:!text-3xl">
-            Our projects
-          </Heading>
-        </FadeIn>
+      <div className={containerClass}>
+        <div id="projects-section-heading" className="scroll-mt-6 lg:ml-[3.8%]">
+          <FadeIn direction="up" threshold={0.3}>
+            <Heading level={2} className="!text-2xl font-bold text-gray-950 sm:!text-3xl">
+              Our projects
+            </Heading>
+          </FadeIn>
+        </div>
         <StaggerChildren className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mx-[3.8%] lg:grid-cols-3" staggerDelay={120} threshold={0.1}>
           {PROJECTS.map((project) => (
             <article key={project.slug} className="min-w-0">
