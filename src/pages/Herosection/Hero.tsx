@@ -14,6 +14,23 @@ import routeNames from "../../routes/routes";
 import { useNavigate } from "react-router-dom";
 import { FadeIn } from "../../components/animations/Animations";
 
+const PARTNERS = [
+  {
+    name: "GACN",
+    logo: GACN_LOGO,
+    description:
+      "By combining GACN's role in connecting gas suppliers with buyers and GasPlus's expertise in gas development, infrastructure and delivery, this partnership aims to make natural gas more readily available for businesses, support local industries and create greater economic value from Nigeria's gas resources.",
+    logoAlt: "GACN, Gas Aggregation Company Nigeria",
+  },
+  {
+    name: "NLNG",
+    logo: NLNG_LOGO,
+    description:
+      "Building on our relationship with NLNG, GasPlus supports the delivery of reliable gas solutions to businesses across Nigeria. Together, we are helping expand access to natural gas and create new markets for cleaner, dependable energy.",
+    logoAlt: "NLNG",
+  },
+];
+
 const HERO_SLIDES = [
   HERO_IMG,
   LNG_SHIP_IMG,
@@ -22,10 +39,10 @@ const HERO_SLIDES = [
   STORAGE_IMG,
 ];
 
-
-
 export default function Hero() {
   const navigate = useNavigate();
+  const [activePartner, setActivePartner] = useState(0);
+  const [resetPartnerTrack, setResetPartnerTrack] = useState(false);
   const [trackIndex, setTrackIndex] = useState(HERO_SLIDES.length);
   const activeSlide = trackIndex % HERO_SLIDES.length;
   const thumbnailsRef = useRef<HTMLDivElement>(null);
@@ -45,8 +62,7 @@ export default function Hero() {
 
   useEffect(() => {
     const viewport = thumbnailsRef.current;
-    const activeThumbnail =
-      viewport?.querySelectorAll("button")[trackIndex];
+    const activeThumbnail = viewport?.querySelectorAll("button")[trackIndex];
     if (!viewport || !activeThumbnail) return;
 
     viewport.scrollTo({
@@ -73,6 +89,25 @@ export default function Hero() {
 
     return () => window.clearTimeout(timeoutId);
   }, [trackIndex]);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActivePartner((current) => current + 1);
+    }, 3000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    if (activePartner !== PARTNERS.length) return;
+    const timeoutId = window.setTimeout(() => {
+      setResetPartnerTrack(true);
+      setActivePartner(0);
+      window.requestAnimationFrame(() =>
+        window.requestAnimationFrame(() => setResetPartnerTrack(false)),
+      );
+    }, 700);
+    return () => window.clearTimeout(timeoutId);
+  }, [activePartner]);
 
   return (
     <>
@@ -130,82 +165,79 @@ export default function Hero() {
             </FadeIn>
           </div>
         </div>
-
-        {/* <div
-          ref={thumbnailsRef}
-          className="hero-thumbnail-viewport relative z-10 mt-4 pb-5"
-        >
-          <div
-            role="group"
-            aria-label="Choose a hero slide"
-            className="hero-thumbnail-track flex w-max"
-          >
-            {[...HERO_SLIDES, ...HERO_SLIDES, ...HERO_SLIDES].map(
-              (image, indexInTrack) => {
-                const index = indexInTrack % HERO_SLIDES.length;
-                const isDuplicate =
-                  indexInTrack < HERO_SLIDES.length ||
-                  indexInTrack >= HERO_SLIDES.length * 2;
-
-                return (
-                  <button
-                    key={`${indexInTrack}-${image}`}
-                    type="button"
-                    aria-label={
-                      isDuplicate ? undefined : `Show slide ${index + 1}`
-                    }
-                    aria-pressed={!isDuplicate && index === activeSlide}
-                    aria-hidden={isDuplicate}
-                    tabIndex={isDuplicate ? -1 : undefined}
-                    onClick={() => setTrackIndex(HERO_SLIDES.length + index)}
-                    className={`hero-thumbnail relative overflow-hidden rounded-md transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none ${
-                      index === activeSlide
-                        ? "z-10 scale-y-[1.10] opacity-100"
-                        : "opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    <img
-                      src={image}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-                );
-              },
-            )}
-          </div>
-        </div> */}
       </section>
       <TrustSection />
-      <section aria-labelledby="partners-heading" className="relative overflow-hidden bg-white px-4 pb-12 pt-10 sm:pb-16">
-        <div id="partners-heading" className="relative mx-auto max-w-5xl">
-          <FadeIn direction="up" threshold={0.25}>
-            <Heading
-              level={2}
-              className="text-center !text-2xl font-bold text-gray-900 sm:!text-3xl"
-            >
-              Our partners
-            </Heading>
-          </FadeIn>
-          <FadeIn direction="up" delay={100} threshold={0.2}>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+      <section
+        aria-labelledby="partners-heading"
+        className="relative overflow-hidden bg-white py-10 sm:py-12"
+      >
+        <div className="site-container grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
+          <div id="partners-heading" className="py-3 lg:ml-6 lg:pl-[3.8%]">
+            <FadeIn direction="up" threshold={0.25}>
+              <Heading
+                level={2}
+                className="!text-2xl font-bold text-[#1d1d1d] sm:!text-3xl"
+              >
+                Our partners
+              </Heading>
+              <Paragraph className="mt-2 max-w-sm text-sm leading-[1.4] text-[#555555]">
+                We work with organisations that share our vision to advance
+                Nigeria's energy sector and unlock the full potential of natural
+                gas.
+              </Paragraph>
+            </FadeIn>
             <div
-              className="flex h-14 min-w-24 items-center justify-center gap-2 rounded-sm bg-[#f0eaf0] px-4"
+              className="mt-4 flex items-center gap-2"
+              aria-label="Choose a partner"
             >
-              <img src={NLNG_LOGO} alt="NLNG" className="h-12 w-14 object-contain" />
-            </div>
-            <div
-              className="flex h-14 min-w-44 items-center justify-center gap-2 rounded-sm bg-[#f0eaf0] px-4"
-            >
-              <img
-                src={GACN_LOGO}
-                alt="GACN, Gas Aggregation Company Nigeria"
-                className="h-12 w-36 object-contain"
-              />
+              {PARTNERS.map((partner, index) => (
+                <button
+                  key={partner.name}
+                  type="button"
+                  aria-label={`Show ${partner.name} partnership`}
+                  aria-pressed={activePartner % PARTNERS.length === index}
+                  onClick={() => setActivePartner(index)}
+                  className={`h-[5px] rounded-full transition-colors duration-700 ${activePartner % PARTNERS.length === index ? "w-[54px] bg-[#91ce70]" : "w-[54px] bg-[#d7d7d7] hover:bg-[#bcbcbc]"}`}
+                />
+              ))}
             </div>
           </div>
-          </FadeIn>
+
+<div
+  className="-mr-4 overflow-hidden bg-gradient-to-br from-[#f6fbf3] to-[#f7f2f7] py-6 pl-5 [container-type:inline-size] [--gap:20px] [--peek:56px] sm:-mr-10 sm:pl-7 sm:[--gap:32px] sm:[--peek:80px] lg:-mr-8 lg:pl-8 lg:[--peek:104px]"
+  style={{ "--card": "min(464px, calc(100cqw - var(--gap) - var(--peek)))" } as React.CSSProperties}
+>
+  <div
+    className={`flex min-h-[280px] w-max items-start gap-[var(--gap)] ${resetPartnerTrack ? "transition-none" : "transition-transform duration-700 ease-in-out"}`}
+    style={{
+      transform: `translateX(calc(${activePartner} * -1 * (var(--card) + var(--gap))))`,
+    }}
+  >
+    {[...PARTNERS, PARTNERS[0]].map((partner, index) => (
+      <article
+        key={`${partner.name}-${index}`}
+        data-partner-card
+        aria-current={activePartner === index ? "true" : undefined}
+        className={`flex w-[var(--card)] shrink-0 flex-col overflow-hidden rounded-[12px] border border-black/[0.04] bg-white transition-shadow duration-500 ease-in-out ${
+          activePartner === index
+            ? "h-[280px] shadow-[0_6px_24px_rgba(0,0,0,0.08)]"
+            : "h-[264px] shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
+        }`}
+      >
+        <p className="min-h-0 flex-1 overflow-hidden px-5 pt-6 pb-4 text-[16px] font-semibold leading-[1.4] text-[#333333] sm:px-6 sm:text-[18px]">
+          {partner.description}
+        </p>
+        <div className="flex h-[64px] shrink-0 items-center border-t border-gray-100 px-5 sm:px-6">
+          <img
+            src={partner.logo}
+            alt={partner.logoAlt}
+            className={`object-contain ${partner.name === "GACN" ? "h-10 w-28" : "h-10 w-11"}`}
+          />
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
         </div>
       </section>
     </>
