@@ -104,11 +104,11 @@ function FeatureCard({ feature }: { feature: Feature }) {
   return (
     <div
       ref={cardRef}
-      className="group relative isolate mb-10 min-w-0 flex-1 overflow-hidden rounded-xl md:w-[45%] md:flex-none"
+      className="group relative isolate min-w-0 flex-1 overflow-hidden rounded-xl md:mb-10 md:w-[45%] md:flex-none"
     >
-      <div className="relative min-h-[420px] sm:min-h-[400px] lg:min-h-[420px] ">
+      <div className="relative aspect-[3/2] sm:aspect-auto sm:min-h-[400px] lg:min-h-[420px]">
         <div
-          className={`absolute inset-x-0 bottom-0 z-10 flex w-full items-center bg-white p-4 shadow-lg transition-all duration-600 ease-out sm:p-6 lg:h-[35%] ${
+          className={`absolute inset-x-0 bottom-0 z-10 hidden w-full items-center bg-white p-4 shadow-lg transition-all duration-600 ease-out sm:flex sm:p-6 lg:h-[35%] ${
             inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
           }`}
         >
@@ -139,13 +139,25 @@ function FeatureCard({ feature }: { feature: Feature }) {
           />
         </div>
       </div>
+      <div
+        className={`relative z-10 bg-white p-4 shadow-lg transition-all duration-600 ease-out sm:hidden ${
+          inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+        }`}
+      >
+        <Heading level={3} className="leading-snug !text-[#1A1A1A]">
+          {feature.title}
+        </Heading>
+        <Paragraph className="mt-2 !text-[15px] !text-[#333333]">
+          {feature.description}
+        </Paragraph>
+      </div>
     </div>
   );
 }
 
 function FeatureRows() {
   return (
-    <div className={`${containerClass}  pb-4 lg:pb-5`}>
+    <div className={`${containerClass} flex flex-col gap-8 pb-4 lg:pb-5 md:gap-0`}>
       {[FEATURES.slice(0, 2), FEATURES.slice(2)].map((row, rowIndex) => (
         <div
           key={rowIndex}
@@ -183,10 +195,10 @@ export default function WhyChooseUs() {
   }, []);
 
   return (
-    <section className="relative isolate bg-white">
+    <section className="relative isolate overflow-x-clip bg-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[#E6FDDD] [clip-path:polygon(0_0,32.7%_0,37%_16px,100%_16px,100%_100%,44%_100%,33%_calc(100%_-_44px),0_calc(100%_-_44px))]"
+        className="pointer-events-none absolute -inset-px z-0 bg-[#E6FDDD] [clip-path:polygon(0_0,32.7%_0,37%_16px,100%_16px,100%_100%,44%_100%,33%_calc(100%_-_44px),0_calc(100%_-_44px))]"
       />
       <div ref={stickyHeaderRef} className="relative z-10">
         <div className={containerClass}>

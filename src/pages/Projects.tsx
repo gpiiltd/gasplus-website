@@ -64,7 +64,7 @@ function OtherProjects({ currentSlug }: { currentSlug: string }) {
     <section className="relative overflow-hidden bg-white pb-12 pt-8 sm:pb-14 sm:pt-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[#E6FDDD] [clip-path:polygon(0_0,100%_0,100%_100%,44%_100%,33%_calc(100%_-_44px),0_calc(100%_-_44px))]"
+        className="pointer-events-none absolute -inset-px z-0 bg-[#E6FDDD] [clip-path:polygon(0_0,100%_0,100%_100%,44%_100%,33%_calc(100%_-_44px),0_calc(100%_-_44px))]"
       />
       <div className={`${containerClass} relative z-10`}>
         <div className="lg:mx-[3.8%]">

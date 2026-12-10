@@ -77,7 +77,7 @@ export default function PrinciplesSection() {
     <section className="relative mx-auto overflow-hidden bg-[#16280A] py-12 sm:py-16">
       {/* Diagonal transition shape, bottom, into the section below */}
       <div
-        className="pointer-events-none absolute bottom-0 left-0 h-16 w-full bg-white sm:h-20"
+        className="pointer-events-none absolute -inset-x-px -bottom-px h-16 w-auto bg-white sm:h-20"
         style={{ clipPath: "polygon(60% 0, 100% 0, 100% 100%, 40% 100%)" }}
       />
 

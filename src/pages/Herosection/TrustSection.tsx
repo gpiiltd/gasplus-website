@@ -67,11 +67,11 @@ export default function TrustSection() {
                     className="transition-colors duration-200 ease-out motion-reduce:!text-[#9DF666] motion-reduce:!transition-none"
                     style={{ color: "#454545" }}
                   >
-                    {word === "plants," || word === "facilities," || word === "estates," ? word.slice(0, -1) : word}
+                    {word === "plants" || word === "facilities" || word === "estates" ? word.slice(0, -1) : word}
                   </span>
-                  {word === "plants," ? <span>,</span> : null}
-                  {word === "facilities," ? <span>,</span> : null}
-                  {word === "estates," ? <span>,</span> : null}
+                  {word === "plants" ? <span>,</span> : null}
+                  {word === "facilities" ? <span>,</span> : null}
+                  {word === "estates" ? <span>,</span> : null}
                   
                 </span>
               ))}
@@ -81,7 +81,7 @@ export default function TrustSection() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-7 w-[67.5%] bg-white [clip-path:polygon(0_0,91%_0,100%_100%,0_100%)]"
+        className="pointer-events-none absolute -bottom-px left-0 h-7 w-[67.5%] bg-white [clip-path:polygon(0_0,91%_0,100%_100%,0_100%)]"
       />
     </section>
   );

@@ -10,7 +10,6 @@ const Landing = () => {
       <WhyChooseUs />
       <ProjectsSection />
         <Services />
-
     </div>
   );
 };

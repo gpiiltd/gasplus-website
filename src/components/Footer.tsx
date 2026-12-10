@@ -28,7 +28,7 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean }) {
       </FadeIn>
 
       {/* Footer content */}
-      <div className={`${containerClass} relative z-10 mb-12 pb-4 pt-1 sm:pt-3`}>
+      <div className={`${containerClass} relative z-10 mb-12 pb-[17.5px] pt-1 sm:pt-3`}>
         <a href="/" className="mb-4 inline-flex items-center" aria-label="GasPlus home">
           <img src={LOGO} alt="Gasplus Logo" width={64} height={64} className="h-16 w-16" />
         </a>
@@ -136,7 +136,7 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[170px] select-none overflow-hidden md:h-[230px]"
       >
-        <p className="absolute left-[-0.06em] top-6 origin-bottom scale-y-90 whitespace-nowrap font-sora text-[9rem] font-extrabold leading-none tracking-[-0.04em] text-gray-100 sm:text-[12rem] md:text-[23vw]">
+        <p className="absolute bottom-[-0.2em] left-[-0.06em] top-auto origin-bottom scale-y-90 whitespace-nowrap font-sora text-[clamp(3rem,23vw,9rem)] font-extrabold leading-none tracking-[-0.04em] text-gray-100 sm:bottom-[-0.28em] sm:text-[12rem] md:text-[23vw]">
           GASPLUS
         </p>
       </div>

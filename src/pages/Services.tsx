@@ -119,14 +119,17 @@ export default function Services() {
       {/* Angled white transition from the section above */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 h-16 w-full bg-white sm:h-20"
-        style={{ clipPath: "polygon(0 0, 60% 0, 40% 100%, 0 100%)" }}
+        className="pointer-events-none absolute inset-x-0 -top-px hidden h-16 bg-white sm:block sm:h-20"
+        style={{
+          clipPath: "polygon(0 0, 60% 0, 40% 100%, 0 100%)",
+        }}
       />
-
       {/* Diagonal transition shape, bottom, into the section below */}
       <div
-        className="pointer-events-none absolute bottom-0 left-0 h-16 w-full bg-white sm:h-20"
-        style={{ clipPath: "polygon(0 0, 20% 0, 40% 100%, 0 100%)" }}
+        className="pointer-events-none absolute inset-x-0 -bottom-px hidden h-16 bg-white sm:block sm:h-20"
+        style={{
+          clipPath: "polygon(0 0, 20% 0, 40% 100%, 0 100%)",
+        }}
       />
 
       <div className={`${containerClass} relative py-16 sm:py-20 lg:py-28`}>
@@ -160,7 +163,7 @@ export default function Services() {
         </div>
 
         {/* Rows */}
-        <div className="mt-8 divide-y divide-white/10 lg:px-10">
+        <div className="mt-8 lg:px-10">
           {SERVICES.map((service, i) => (
             <ServiceRow key={service.number} service={service} index={i} />
           ))}
