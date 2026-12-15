@@ -194,7 +194,7 @@ export default function Hero() {
 
         {/* Content */}
         <div
-          className={`relative z-10 ${containerClass} flex flex-1 items-start pt-24 pb-10 sm:items-center sm:py-12 lg:py-16`}
+          className={`relative z-10 ${containerClass} flex flex-1 items-start pt-12 pb-10 sm:items-center sm:py-10 lg:py-8`}
         >
           <div className="w-full max-w-3xl lg:pl-10">
             <FadeIn direction="up" delay={100} threshold={0}>

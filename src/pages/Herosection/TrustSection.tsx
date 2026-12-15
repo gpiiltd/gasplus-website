@@ -42,41 +42,42 @@ export default function TrustSection() {
   }, []);
 
   return (
-    <section ref={ref} className="relative w-full bg-gray-950 py-16 lg:px-10">
+    <section ref={ref} className="relative w-full bg-gray-950 py-16">
       <div className={`${containerClass} max-sm:!pr-2`}>
-        <p
-          className="text-xs font-semibold uppercase tracking-widest text-[#E5E5E5]"
-        >
-          Trusted by operators across Nigeria
-        </p>
-
-        <div className="mt-4 w-full">
-          <Heading
-            level={2}
-            className="w-full break-normal !text-2xl font-extrabold leading-snug sm:!text-3xl lg:!text-3xl"
+        <div className="lg:px-10">
+          <p
+            className="text-xs font-semibold uppercase tracking-widest text-[#E5E5E5]"
           >
-            <span className="sr-only">{trustText}</span>
-            <span aria-hidden="true" className="inline-flex max-w-full flex-wrap items-baseline gap-x-2">
-              {words.map((word, index) => (
-                <span
-                  key={index}
-                  className="inline-flex items-baseline"
-                >
+            Trusted by operators across Nigeria
+          </p>
+
+          <div className="mt-4 w-full">
+            <Heading
+              level={2}
+              className="w-full break-normal !text-2xl font-extrabold leading-snug sm:!text-3xl lg:!text-3xl"
+            >
+              <span className="sr-only">{trustText}</span>
+              <span aria-hidden="true" className="inline-flex max-w-full flex-wrap items-baseline gap-x-2">
+                {words.map((word, index) => (
                   <span
-                    data-trust-word
-                    className="transition-colors duration-200 ease-out motion-reduce:!text-[#9DF666] motion-reduce:!transition-none"
-                    style={{ color: "#454545" }}
+                    key={index}
+                    className="inline-flex items-baseline"
                   >
-                    {word === "plants" || word === "facilities" || word === "estates" ? word.slice(0, -1) : word}
+                    <span
+                      data-trust-word
+                      className="transition-colors duration-200 ease-out motion-reduce:!text-[#9DF666] motion-reduce:!transition-none"
+                      style={{ color: "#454545" }}
+                    >
+                      {word === "plants" || word === "facilities" || word === "estates" ? word.slice(0, -1) : word}
+                    </span>
+                    {word === "plants" ? <span>,</span> : null}
+                    {word === "facilities" ? <span>,</span> : null}
+                    {word === "estates" ? <span>,</span> : null}
                   </span>
-                  {word === "plants" ? <span>,</span> : null}
-                  {word === "facilities" ? <span>,</span> : null}
-                  {word === "estates" ? <span>,</span> : null}
-                  
-                </span>
-              ))}
-            </span>
-          </Heading>
+                ))}
+              </span>
+            </Heading>
+          </div>
         </div>
       </div>
       <div
