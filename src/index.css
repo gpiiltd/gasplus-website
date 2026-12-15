@@ -109,6 +109,27 @@
   --color-text-secondary: #1d2939;
 }
 
+@keyframes partner-text-reveal {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.partner-text-reveal {
+  animation: partner-text-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-text-reveal {
+    animation: none;
+    transform: none;
+  }
+}
+
 /* Shared content boundaries for navigation, sections, and footer. */
 .site-container {
   width: 100%;
